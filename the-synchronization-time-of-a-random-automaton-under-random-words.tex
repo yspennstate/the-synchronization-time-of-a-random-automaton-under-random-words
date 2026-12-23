@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PA}{\mathsf P_{\!A}}
+\newcommand{\EA}{\mathsf E_{A}}
+\newcommand{\Good}{\mathcal G}
+
+\title{The synchronization time of a random automaton under random words}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider an automaton with $n$ states over a fixed alphabet of $r\ge2$ letters, in which the $r$ targets of each state are distinct and chosen uniformly at random, independently for different states. Apply independent uniform letters, and let $\tau$ be the first time at which all states have been brought to the same state. We prove that the mean of $\tau$ over the letters, divided by $n$, converges to $2$ in probability as $n\to\infty$, as conjectured by Quattropani and Sau. We also show that, for most automata, the law of $\tau/n$ is close to the law of the time to the most recent common ancestor in Kingman's coalescent, which gives the limiting proportion of synchronizing words among the words of length proportional to $n$. The proof compares the first loss of rank of a set of up to $n^{1/4}$ states with a sum over its pairs, and starts from estimates of Cheng for the meeting of two states.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 60C05; Secondary 68Q45, 60J10, 05C80.
+
+\noindent\textit{Keywords.} Random automaton, synchronizing word, synchronization time, random map, coalescence, Kingman's coalescent.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{nt:table}Fix an integer $r\ge2$ and let $V=\{1,\ldots,n\}$ with $n\ge r$. For every state $x\in V$ choose an ordered $r$-tuple $(f_1(x),\ldots,f_r(x))$ of distinct elements of $V$, uniformly at random and independently for different $x$. We write $A$ for the resulting \textit{table} and call the pair $(x,a)$, for $x\in V$ and a letter $a\in\{1,\ldots,r\}$, a \textit{cell}. The cells $(x,1),\ldots,(x,r)$ form the \textit{row} of $x$, and $f_a(x)$ is the \textit{target} of the cell $(x,a)$. This is the random deterministic finite automaton of Quattropani and Sau~\cite{QS}.
+
+\leavevmode\phantomsection\label{nt:word}Let $w_1,w_2,\ldots$ be independent uniform letters, independent of $A$, and put
+\[
+F_t=f_{w_t}\circ\cdots\circ f_{w_1}\quad(t\ge1),\qquad F_0=\mathrm{id}.
+\]
+\phantomsection\label{nt:rank}For a nonempty set $S\subseteq V$ let $R_t(S)=|F_t(S)|$ be the \textit{rank} of $S$ at time $t$. The rank does not increase with $t$. The \textit{synchronization time} of $S$ is
+\[
+\tau_S=\inf\{t\ge0:R_t(S)=1\},\qquad \tau=\tau_V .
+\]
+\phantomsection\label{nt:prob}We write $\PP$ and $\EE$ for probability and expectation over the table and the letters together, and $\PA$ and $\EA$ for the probability and expectation over the letters when the table is fixed. A word $w_1\cdots w_t$ with $R_t(V)=1$ is called \textit{synchronizing}.
+
+\begin{theorem}\label{thm:main}
+For every fixed $r\ge2$, $\EA\tau/n\to2$ in probability as $n\to\infty$.
+\end{theorem}
+
+This is Conjecture~2.7 of Quattropani and Sau~\cite{QS}, in the same model and with the same normalization. They support it by simulations and by the comparison with a system of coalescing random walks, in which the $n$ walks use independent words until they meet; there the limit $2$ follows from their estimates and a theorem of Oliveira~\cite{Oliveira}. In \cref{thm:main} all states move under one common word, and the same table is used again at every step.
+
+\leavevmode\phantomsection\label{nt:Z}The number $2$ is the sum of $2/(j(j-1))$ over $j\ge2$. While the rank is $j$, there are $j(j-1)/2$ pairs of current states, and a pair meets at the next step with probability about $1/n$. So the rank should stay at $j$ for about $2n/(j(j-1))$ steps; see \cref{fig:stairs}. This picture also describes the law of $\tau$. Let $X_2,X_3,\ldots$ be independent random variables, $X_j$ exponential with mean $2/(j(j-1))$, and let
+\begin{equation}\label{eq:theta}
+Z=\sum_{j\ge2}X_j,\qquad \Theta(y)=\PP(Z>y)=\sum_{j\ge2}(-1)^j(2j-1)e^{-j(j-1)y/2}\quad(y>0).
+\end{equation}
+We also set $\Theta(0)=1$. The variable $Z$ is the time to the most recent common ancestor in Kingman's coalescent~\cite{Kingman}, and the series is classical~\cite{Tavare,GHS}. \phantomsection\label{nt:W1}We write $W_1(\mu,\mu')$ for the Wasserstein distance $\int_0^\infty|\mu(y,\infty)-\mu'(y,\infty)|\,dy$ of two laws $\mu,\mu'$ on $[0,\infty)$ with finite mean.
+
+\begin{theorem}\label{thm:law}
+For every fixed $r\ge2$ the $W_1$ distance between the law of $\tau/n$ under $\PA$ and the law of $Z$ tends to $0$ in probability as $n\to\infty$. Consequently
+\[
+\sup_{t\ge0}\bigl|\PA(\tau>t)-\Theta(t/n)\bigr|\to0\qquad\text{and}\qquad \EA(\tau/n)^p\to\EE Z^p\quad(p\ge1)
+\]
+in probability. In particular the variance of $\tau/n$ under $\PA$ converges in probability to $\frac43\pi^2-12$.
+\end{theorem}
+
+For $y>0$ the proportion of synchronizing words among the $r^{\lfloor yn\rfloor}$ words of length $\lfloor yn\rfloor$ is $\PA(\tau\le\lfloor yn\rfloor)$, so it converges to $1-\Theta(y)$. This answers the question in~\cite[Section~2.1.2]{QS} on the probability that a random word of given length synchronizes a typical automaton. The law of $Z$ is also the limit that~\cite{QS} obtain for the coalescing walks, so the two systems agree to first order, as the simulations in~\cite{QS} suggest.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=5.6cm,y=0.42cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(2.2,0) node[right] {$t/n$};
+\draw[->] (0,0)--(0,11) node[above] {rank};
+\foreach \j in {1,2,3,4,6,8,10} \draw (0.012,\j)--(-0.012,\j) node[left] {$\j$};
+\foreach \p/\l in {0.5/{\frac12},0.6667/{\frac23},1/1,2/2} \draw (\p,0.12)--(\p,-0.12) node[below] {$\l$};
+\draw[thick] (0.2,10)--(0.2222,10) (0.2222,9)--(0.25,9) (0.25,8)--(0.2857,8) (0.2857,7)--(0.3333,7) (0.3333,6)--(0.4,6) (0.4,5)--(0.5,5) (0.5,4)--(0.6667,4) (0.6667,3)--(1,3) (1,2)--(2,2) (2,1)--(2.15,1);
+\draw[very thin] (0.2222,10)--(0.2222,9) (0.25,9)--(0.25,8) (0.2857,8)--(0.2857,7) (0.3333,7)--(0.3333,6) (0.4,6)--(0.4,5) (0.5,5)--(0.5,4) (0.6667,4)--(0.6667,3) (1,3)--(1,2) (2,2)--(2,1);
+\draw[dotted,thick] (0.2,10)--(0.19,10.9);
+\draw[<->] (1,2.7)--(2,2.7); \node[above] at (1.5,2.7) {mean $n$ at rank $2$};
+\draw[<->] (0.6667,3.8)--(1,3.8); \node[above right] at (0.72,3.8) {mean $n/3$ at rank $3$};
+\end{tikzpicture}
+\caption{The rank of $V$ when every rank $j$ lasts exactly its mean time $2n/(j(j-1))$. Rank $j$ then ends at time $2n/(j-1)$, and rank $1$ is reached at time $2n$. The last two steps take two thirds of the total time.}
+\label{fig:stairs}
+\end{figure}
+
+\subsection*{Relation to earlier work}
+Synchronizing words are the subject of the conjecture of \v{C}ern\'y~\cite{Cerny}, that a synchronizable automaton with $n$ states has a synchronizing word of length at most $(n-1)^2$; see the surveys~\cite{Volkov,Szykula}. For random automata over a fixed alphabet, Berlinkov~\cite{Berlinkov} proved that a random binary automaton fails to be synchronizable with a probability of exact order $1/n$. Nicaud~\cite{Nicaud,NicaudJ} proved that a synchronizing word of length $O(n\log^3n)$ exists with high probability. Chapuy and Perarnau~\cite{CP} improved this to $O(\sqrt n\log n)$, and Martinsson~\cite{Martinsson} gave the bound $O(\varepsilon^{-1}\sqrt{n\log n})$ with probability $1-\varepsilon$. Related models are treated in~\cite{BN,GV}, and numerical studies of the shortest length go back to Skvortsov and Tipikin~\cite{ST}. These works concern the shortest synchronizing word. \Cref{thm:main,thm:law} concern typical words, whose length has to be of the larger order $n$. Gusev~\cite{Gusev} studied the synchronization time under random letters for particular automata, for which its mean can be exponential in $n$. The structure of the random directed graph of $A$ is studied in~\cite{ABP,CD}, and compositions along a fixed unknown word in~\cite{CP26}.
+
+If a new independent uniform map of $V$ is applied at every step, instead of one of the $r$ maps of a fixed table, then the ranks form a Markov chain. For this chain Dalal and Schmutz~\cite{DS} proved in 2002 that the mean time to a constant map is asymptotic to $2n$. Goh, Hitczenko and Schmutz~\cite{GHS} gave the limit law $\Theta$ in the same year and noted that it is contained in results of Kingman and of Donnelly~\cite{Donnelly}; McSweeney and Pittel~\cite{MP} treat nonuniform maps. Theorems of the type $\EE\approx2\times{}$(mean meeting time) for independent coalescing walks are due to Oliveira~\cite{Oliveira,OliveiraR}, and the case of random directed graphs with given degrees is in~\cite{ACHQ}.
+
+The meeting of two walks on a random automaton under a common word was raised by Fish and Reyzin~\cite{FR}, in connection with learning. Quattropani and Sau~\cite{QS} determined the meeting time of two walks with independent words. For a common word the first results are in Appendix~A of a recent preprint of Cheng~\cite{Cheng} on the learning of random automata. For $r=2$ and tables whose $2n$ targets are independent and uniform, he proves that for two states prescribed before the table is drawn the meeting time, divided by $n$, has mean tending to $1$ and an exponential limit law, in probability over the table~\cite[Theorem~2]{Cheng}. This refutes a conjecture of~\cite{FR}. He also proves a bound for the tail of the meeting time that holds for all pairs at once, and deduces that the exponential rate of decay in $t$ of $\PA(\tau>t)$ is asymptotic to $1/n$~\cite[Corollary~7]{Cheng}. These statements concern two states, and the rate sees only the last pair. They do not determine the mean of $\tau$: since $\tau$ is the largest of the meeting times of state $1$ with the other $n-1$ states, they give $(1-o(1))n\le\EA\tau\le(1+o(1))n\log n$ for a typical table.
+
+\subsection*{What is taken from Cheng's argument and what is added}
+The estimates for pairs in \cref{sec:expose,sec:uniform} follow Cheng's Appendix~A. From there we take the logarithmic time lag, the event that every short exploration has at most one excess arc, the condition of safety on the part of the table already revealed, the two successive trials with the comparison of a word with a shifted copy of itself, the moment method with about $\log^3n$ words on one table, the lower bound for typical pairs from two paths with a common end, and the passage from the time lag to all times through an inequality with a delay (his equation~(3) is the case $k=2$ of our \eqref{eq:tail}).
+
+The following is added. The rows of the table have distinct targets and $r$ is arbitrary. The trials are carried out for up to four states, which may meet during the trial, and \cref{lem:ledger} bounds the number of losses by the number of repeated targets in this situation. This gives the bound \eqref{eq:two} for two losses in a short time, which is the new uniform estimate. It allows us to compare the first loss of rank of a set of $k$ states with the sum of the meeting probabilities of its $k(k-1)/2$ pairs, for all $k\le n^{1/4}$ (\cref{sec:first}). The reduction from $n$ to $n^{1/4}$ states in \cref{sec:upper}, the lower bound for the mean in \cref{sec:lower} and \cref{thm:law} have no counterpart in~\cite{Cheng}.
+
+\subsection*{Two remarks on the model}
+\begin{remark}\label{rem:annealed}
+The mean over the table is infinite: for $n\ge2r$ the table maps each of the sets $\{1,\ldots,r\}$ and $\{r+1,\ldots,2r\}$ into itself with positive probability, and then $\tau=\infty$. Therefore $\EE\tau=\infty$, and convergence in probability over the tables is the natural statement.
+\end{remark}
+
+\begin{remark}\label{rem:iid}
+\Cref{thm:main,thm:law} hold also when all $rn$ targets are independent and uniform on $V$, as in~\cite{Nicaud,CP,Cheng}. The proof uses the law of the table only through two facts: a cell revealed for the first time has its target in a given set of $h$ states with conditional probability at most $h/(n-r+1)$, and the target of a cell in a row of which nothing has been revealed is uniform on $V$ and independent of the other rows. Both are true for independent uniform targets.
+\end{remark}
+
+\subsection*{Outline}
+\Cref{sec:expose} describes how the table is revealed and proves that after a logarithmic time the current states are new to the exploration. \Cref{sec:uniform} derives estimates that hold for all pairs of states, or most of them, on a typical table. \Cref{sec:first} treats the first loss of rank. The upper and lower bounds for the mean are in \cref{sec:upper,sec:lower}, and \cref{thm:law} is proved in \cref{sec:law}. \Cref{sec:num} contains a small simulation. A \hyperref[sec:notation]{table of notation} is at the end of the paper.
+
+\leavevmode\phantomsection\label{nt:O}Throughout, $\log$ is the natural logarithm and $r$ is fixed. The constants in $O(\cdot)$ and the rate in $o(1)$ depend only on $r$ unless other parameters are shown as an index, and $n$ is taken large enough, depending on $r$, where needed. We write $o_k(1)$ and $O_k(\cdot)$ when the bound depends also on $k$. An event has \textit{high probability} if its probability tends to $1$ as $n\to\infty$. The indicator of an event $\mathcal A$ is $\mathbf 1_{\mathcal A}$, and $z^+=\max\{z,0\}$ for real $z$.
+
+\section{Revealing the table}\label{sec:expose}
+
+\leavevmode\phantomsection\label{nt:scales}We use the integers
+\begin{equation}\label{eq:scales}
+d=\lceil4\log_rn\rceil,\qquad L=4d+1,\qquad \ell=\Bigl\lfloor\frac{\log_rn}5\Bigr\rfloor,\qquad J=\lceil(\log n)^3\rceil,\qquad M=8LJ+6 .
+\end{equation}
+Thus $L=O(\log n)$, $M=O((\log n)^4)$ and $d\ge20\ell$.
+
+\leavevmode\phantomsection\label{nt:named}In the proofs of \cref{sec:expose,sec:uniform} the table is revealed one cell at a time, and a cell is revealed only when its target is needed. A state is \textit{named} if it was prescribed in advance, or if it is the state or the target of a revealed cell. A \textit{return} is the revealing of a new cell whose target was already named just before. When several cells are revealed in one step, this is done in a fixed order, and each target is named before the next cell is revealed. Given everything revealed so far, a new cell in the row of $x$ is uniform on the states that are not yet known targets in this row, and different rows are independent. In particular the conditional probability that a new cell has its target in a given set of $h$ states is at most $h/(n-r+1)$. If nothing in the row of $x$ is revealed, then each $f_a(x)$ is uniform on $V$.
+
+\subsection*{Short explorations}
+\leavevmode\phantomsection\label{nt:G}For $x\in V$ consider the breadth-first exploration from $x$ in which all cells of the states at distance less than $\ell$ from $x$ are revealed. The revealed cells are the arcs of a directed multigraph. Its \textit{excess} is the number of arcs that do not lead to a newly discovered state. Let $\Good$ be the event that for every $x\in V$ the excess is at most one.
+
+\begin{lemma}\label{lem:explore}
+We have $\PP(\Good^c)=O(n^{-1/5})$. If $n$ is large and the table is in $\Good$, then for every $x\in V$ and every $H\subseteq V$ with $|H|\le M$,
+\begin{equation}\label{eq:stay}
+\PA\bigl(F_t(x)\in H\text{ for }0\le t\le d\bigr)\le n^{-3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+An exploration reveals at most $r+r^2+\cdots+r^\ell\le2r^\ell\le2n^{1/5}$ cells, and at most $2n^{1/5}+1$ states are named in it. An arc counted in the excess is a return. By conditioning successively, the probability that two given cells in the order of the exploration are both returns is $O((n^{1/5}/n)^2)$. Summing over $O(n^{2/5})$ pairs of cells and $n$ starting states gives $\PP(\Good^c)=O(n\cdot n^{2/5}\cdot n^{-8/5})=O(n^{-1/5})$.
+
+Let the table be in $\Good$. A word of length $\ell$ that leads from $x$ to a given state $x'$ describes a path of $\ell$ arcs, all of them revealed in the exploration from $x$. If the path uses the excess arc exactly $i$ times, then the parts between these uses are paths in the discovery tree with given end points, so they are determined. Hence for each $i\in\{0,\ldots,\ell\}$ there is at most one such word, and
+\[
+\PA(F_\ell(x)\in H)\le M(\ell+1)r^{-\ell}\le rM(\ell+1)n^{-1/5}\le n^{-1/6}
+\]
+for large $n$, uniformly in $x$. We apply this bound at the times $\ell,2\ell,\ldots,20\ell\le d$. By the Markov property the probability in \eqref{eq:stay} is at most $n^{-20/6}\le n^{-3}$.
+\end{proof}
+
+\subsection*{Trials}
+\leavevmode\phantomsection\label{nt:trial}Start from at most four states and move all of them with a common word. The set of positions at a given time is the set of \textit{current states}; states that have met stay together. At some moment, let $H$ be the set of all named states, including the current ones, and suppose that $|H|\le M$. The revealed part of the table is \textit{safe} if for every current state $x$ the probability that a uniform word of length $d$ can be followed from $x$ using only revealed cells is at most $n^{-3}$. This can be decided from the revealed cells. All revealed cells have their states and targets in $H$. So, for large $n$, on the event $\Good$ the revealed part is always safe, by \cref{lem:explore}.
+
+A \textit{trial} consists of the next $2d$ steps after a moment at which the revealed part is safe. We call the set of current states \textit{fresh} at some time if no cell in the rows of these states has been revealed. \Cref{fig:trial} illustrates the next lemma.
+
+\begin{lemma}\label{lem:trial}
+Suppose that at most $M$ states are named up to the end of a trial, whatever is revealed. Given everything revealed before the trial, the probability that the set of current states at its end is not fresh is at most
+\begin{equation}\label{eq:eta}
+\eta=\frac{8dM}{n-r+1}+4n^{-3}+d\,r^{-d}=O\Bigl(\frac{(\log n)^5}n\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},st/.style={circle,fill,inner sep=1.4pt},fr/.style={circle,draw,fill=white,inner sep=1.7pt}]
+\draw (0,0) ellipse (1.9 and 1.55);
+\node at (-1.25,-1.65) {$H$};
+\node[st] (a1) at (-1.2,0.6) {}; \node[st] (a2) at (-0.2,0.85) {}; \node[st] (a3) at (0.95,0.75) {};
+\node[st] (b1) at (-1.1,-0.5) {}; \node[st] (b2) at (0.1,-0.2) {};
+\draw[->,densely dashed] (a1)--(a2); \draw[->,densely dashed] (a2)--(a3); \draw[->,densely dashed] (b1)--(b2); \draw[->,densely dashed] (b2)--(a3);
+\foreach \i/\x/\y in {1/2.5/0.95,2/3.6/1.05,3/4.7/1.1,4/5.8/1.2,5/6.9/1.3,6/8.0/1.35} \node[st] (c\i) at (\x,\y) {};
+\node[fr] (c7) at (9.1,1.4) {};
+\draw[->,thick] (a3)--(c1); \foreach \i/\k in {1/2,2/3,3/4,4/5,5/6,6/7} \draw[->,thick] (c\i)--(c\k);
+\node[st] (e1) at (5.7,0.2) {}; \node[st] (e2) at (6.8,-0.25) {}; \node[st] (e3) at (7.95,-0.45) {}; \node[fr] (e4) at (9.05,-0.55) {};
+\draw[->,thick] (c3)--(e1); \draw[->,thick] (e1)--(e2); \draw[->,thick] (e2)--(e3); \draw[->,thick] (e3)--(e4);
+\node[right] at (9.25,0.45) {fresh};
+\draw[thin] (9.55,0.75)--(9.2,1.2); \draw[thin] (9.55,0.2)--(9.17,-0.38);
+\draw[|<->|] (-1.2,-2.15)--(4.0,-2.15) node[midway,below] {$d$ steps}; \draw[<->|] (4.0,-2.15)--(9.1,-2.15) node[midway,below] {$d$ steps};
+\end{tikzpicture}
+\caption{A trial without returns, with two current states. Dashed arcs were revealed before the trial and stay inside $H$. Both trajectories leave $H$ within $d$ steps. Outside $H$ every state has one revealed incoming arc, so the new arcs form trees. The second trajectory follows the first with a delay and then separates. It could stay on the old path to the end only if the word repeated itself for $d$ letters.}
+\label{fig:trial}
+\end{figure}
+
+\begin{proof}
+Every step of the trial reveals at most four cells, so the probability of a return during the trial is at most $8dM/(n-r+1)$. Assume that there is no return. Then the target of every cell revealed in the trial lies outside $H$. A current state that stays in $H$ for the first $d$ steps therefore uses only cells revealed before the trial, and by safety the probability that this happens to one of the at most four starting states is at most $4n^{-3}$. Assume now that all trajectories leave $H$ within $d$ steps. A state outside $H$ has no cell revealed before the trial. Hence each step from such a state is made through a cell revealed in the trial and leads to a state outside $H$, and a trajectory that has left $H$ does not come back.
+
+\leavevmode\phantomsection\label{nt:traj}Suppose that at the end of the trial some current state $x$ has a revealed cell in its row. Number the letters used in the trial as $w_1,\ldots,w_{2d}$ and let $\xi_0,\ldots,\xi_{2d}=x$ be a trajectory that ends at $x$. Since $x\notin H$, its cell was revealed in the trial, so there are a trajectory $\xi'$ of the trial and a time $s<2d$ with $\xi'_s=x$. Every state outside $H$ that is named in the trial is the target of exactly one revealed cell, because a second one would be a return. We claim that
+\begin{equation}\label{eq:shadow}
+s-i\ge1,\qquad \xi'_{s-i}=\xi_{2d-i}\qquad(0\le i\le d).
+\end{equation}
+Note that $\xi_{2d-i}\notin H$ for $0\le i\le d$ and $\xi'_0\in H$. So $\xi'_{s-i}=\xi_{2d-i}$ implies $s-i\ge1$, and the claim holds for $i=0$. If it holds for some $i<d$, then both trajectories enter the state $\xi_{2d-i}\notin H$ through the same cell. Hence they come from the same state, which is the claim for $i+1$, and $w_{s-i}=w_{2d-i}$.
+
+Thus $d+1\le s\le2d-1$ and $w_{s-i}=w_{2d-i}$ for $0\le i<d$. For a fixed $s$ these equations determine each of the letters $w_{d+1},\ldots,w_{2d}$ from a letter with a smaller index, so their probability is $r^{-d}$, whether or not the two blocks of indices overlap. The letters of the trial are independent of everything revealed before it. A union bound over fewer than $d$ values of $s$ gives the last term of \eqref{eq:eta}. Finally $r^{-d}\le n^{-4}$.
+\end{proof}
+
+\subsection*{Losses and returns}
+\leavevmode\phantomsection\label{nt:loss}A decrease of the rank by $i$ is counted as $i$ \textit{losses}. After the set of current states has become fresh, losses have to be paid for by returns.
+
+\begin{lemma}\label{lem:ledger}
+\phantomsection\label{nt:ledger}Suppose that the set of current states is fresh at time $t_0$. For $t\ge t_0$ let $R_t$ be the number of current states, $U_t$ the number of current states with a revealed cell in their row after step $t$, and $N_t$ the number of returns in step $t$. Then
+\begin{equation}\label{eq:ledger}
+(R_{t_0}-R_t)+U_t\le\sum_{t_0<s\le t}N_s\qquad(t\ge t_0).
+\end{equation}
+If moreover $t>t_0$, $R_t=R_{t_0}=2$ and there is at most one return in the steps $t_0+1,\ldots,t$, then at least one of the two current states at time $t$ was named for the first time in step $t$.
+\end{lemma}
+
+\begin{proof}
+At time $t-1$ there are $R_{t-1}-U_{t-1}$ current states whose rows are not revealed at all. In step $t$ each of them uses a new cell, and at least $R_{t-1}-U_{t-1}-N_t$ of these cells are not returns. Their targets are named for the first time in this step, so they are distinct. All states whose cells are revealed in step $t$ are current states of time $t-1$ and were named before, hence nothing is revealed in the rows of the new targets. This gives
+\[
+R_t-U_t\ge R_{t-1}-U_{t-1}-N_t ,
+\]
+and \eqref{eq:ledger} follows by summation, since $U_{t_0}=0$. For the last statement, \eqref{eq:ledger} at time $t-1$ shows that at least $2-\sum_{t_0<s<t}N_s$ current states have an unrevealed row at time $t-1$, and at least $2-\sum_{t_0<s\le t}N_s\ge1$ of their targets in step $t$ are named for the first time.
+\end{proof}
+
+\section{Uniform estimates for a typical table}\label{sec:uniform}
+
+\leavevmode\phantomsection\label{nt:pairs}A \textit{pair} is a set $\pi=\{x,x'\}$ of two distinct states. Its two states \textit{meet} at time $t$ if $F_t(x)=F_t(x')$ and $F_{t-1}(x)\ne F_{t-1}(x')$. For pairs $\pi,\pi'$ let $Q_L(\pi,\pi')$ be the $\PA$-probability that the states of $\pi$ have not met up to time $L$ and that $F_L(\pi)=\pi'$. Let $u(\pi)$ be the $\PA$-probability that the states of $\pi$ meet exactly at time $L$. \phantomsection\label{nt:alpha}Put
+\begin{equation}\label{eq:alpha}
+\alpha=\Bigl(1+\frac1{\log n}\Bigr)\frac1n,\qquad \beta=\Bigl(1-\frac1{\log n}\Bigr)\frac1n,\qquad B=\{\pi:u(\pi)<\beta\}.
+\end{equation}
+
+\begin{proposition}\label{prop:uniform}
+With high probability the table satisfies all of the following:
+\begin{align}
+&u(\pi)\le\alpha &&\text{for all pairs }\pi, \label{eq:u}\\
+&Q_L(\pi,\pi')\le(\log n)^{20}n^{-2} &&\text{for all pairs }\pi,\pi', \label{eq:Q}\\
+&|B|\le n^{2-1/10}, && \label{eq:B}\\
+&\PA\bigl(R_L(S)-R_{2L}(S)\ge2\bigr)\le n^{-7/4} &&\text{for all }S\subseteq V\text{ with }|S|\in\{3,4\}. \label{eq:two}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\textit{One word.} We first bound the probability of the three events behind \eqref{eq:u}, \eqref{eq:Q} and \eqref{eq:two} for one word, given an arbitrary revealed part of the table in which the starting states, and for \eqref{eq:Q} also the two states of $\pi'$, are named. We assume that at most $M$ states are named up to the end. The word is used as follows. The first $2d$ steps are a trial. If the current states are then not fresh, the next $2d$ steps are a second trial. If the revealed part is not safe at the beginning of a trial that is needed, the word is \textit{stopped}\phantomsection\label{nt:stop} and counted as a failure. By \cref{lem:trial}, applied twice, the probability that both trials are carried out and no fresh set is obtained is at most $\eta^2$. Otherwise the set of current states is fresh at a time $t_0\in\{2d,4d\}$, and $4d=L-1$. After time $t_0$ and up to time $2L$ at most $8L$ cells are revealed. By conditioning successively, the probability of at least two returns among them is at most $(8L)^2(M/(n-r+1))^2$. We put
+\[
+\phantomsection\label{nt:zeta}\zeta=\eta^2+(8L)^2\Bigl(\frac M{n-r+1}\Bigr)^2=O\Bigl(\frac{(\log n)^{10}}{n^2}\Bigr).
+\]
+
+(i) \textit{The states of $\pi$ meet exactly at time $L$.} Up to an event of probability at most $\zeta$, a fresh set is obtained at time $t_0\le L-1$, and there is at most one return in the steps $t_0+1,\ldots,L-1$. The two states are still distinct at time $L-1$, so $U_{L-1}\le1$ by \eqref{eq:ledger}, and nothing is revealed in the row of one of them, say $x$. Given everything revealed so far, the letter $w_L$ and the target of the other state under $w_L$, the target of $x$ is uniform on $V$. Hence they meet with conditional probability exactly $1/n$, and the probability of (i) without stopping is at most $1/n+\zeta$.
+
+(ii) \textit{The states of $\pi$ have not met by time $L$ and have moved to $\pi'$.} Up to an event of probability at most $\zeta$, there is at most one return in the steps $t_0+1,\ldots,L$. By \cref{lem:ledger} one of the current states at time $L$ was named only in step $L$. It is not in $\pi'$. So the probability of (ii) without stopping is at most $\zeta$.
+
+(iii) \textit{$R_L(S)-R_{2L}(S)\ge2$ for a set $S$ of three or four states.} If a fresh set is obtained at time $t_0<L$, then $R_{t_0}-R_{2L}\ge2$, and by \eqref{eq:ledger} there are at least two returns in the steps $t_0+1,\ldots,2L$. So the probability of (iii) without stopping is at most $\zeta$.
+
+\textit{Many words on one table.} Fix one choice of $\pi$, of $(\pi,\pi')$ or of $S$, and use $J$ independent words one after another on the same table, always from the prescribed starting states and always keeping what has been revealed. The number of named states never exceeds $6+8LJ=M$. \phantomsection\label{nt:W}Let $W(A)$ be the $\PA$-probability of the event in question. For a fixed table the $J$ words are independent, so $W(A)^J$ is the conditional probability that the event happens for all $J$ words. On $\Good$ no word is stopped. On the other hand, given everything revealed by the earlier words, the event happens without stopping for the next word with probability at most $W^+$, where $W^+=1/n+\zeta$ in case (i) and $W^+=\zeta$ in cases (ii) and (iii). By conditioning successively,
+\begin{equation}\label{eq:moment}
+\EE\bigl[\mathbf 1_{\Good}W(A)^J\bigr]\le(W^+)^J .
+\end{equation}
+\phantomsection\label{nt:Wplus}The event $\Good$ enters only after the bound for the words has been established, so no cell is ever conditioned on $\Good$. The same inequality holds with any number $1\le J'\le J$ of words in place of $J$.
+
+Let $W^*$ be the bound claimed in \eqref{eq:u}, \eqref{eq:Q} or \eqref{eq:two}. By Markov's inequality the probability that the table is in $\Good$ and $W(A)>W^*$ is at most $(W^+/W^*)^J$. In case (i) we have $W^+/\alpha\le1-1/(2\log n)$ for large $n$, and in the other two cases $W^+/W^*\le1/2$. Since $J\ge(\log n)^3$, the three probabilities are at most $\exp(-(\log n)^2/2)$. There are at most $n^4$ choices, so a union bound and \cref{lem:explore} prove \eqref{eq:u}, \eqref{eq:Q} and \eqref{eq:two}.
+
+\textit{Most pairs.} It remains to prove \eqref{eq:B}. Fix a pair $\pi=\{x,x'\}$ and reveal the cells along one word of length $L$ from $x$ and $x'$, starting with nothing revealed. Consider the event $\mathcal T$\phantomsection\label{nt:T} that there is no return in the first $L-1$ steps, and that in step $L$ the first revealed cell is not a return while the second has the same target as the first; see \cref{fig:tree}. By \cref{lem:ledger} with $t_0=0$, on this event the two states are distinct and have unrevealed rows at time $L-1$, and they meet exactly at time $L$. At most $2L+2$ states are named, so
+\[
+\PP(\mathcal T)\ge\Bigl(1-\frac{2L(2L+2)}{n-r+1}\Bigr)\frac1n .
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.9cm,every node/.style={font=\small},st/.style={circle,fill,inner sep=1.4pt}]
+\foreach \i in {0,1,2,3} {\node[st] (a\i) at (\i,1) {}; \node[st] (b\i) at (\i,-1) {};}
+\foreach \i in {5,6} {\node[st] (a\i) at (\i,1) {}; \node[st] (b\i) at (\i,-1) {};}
+\node at (4,1) {$\cdots$}; \node at (4,-1) {$\cdots$};
+\node[left] at (a0.west) {$x$}; \node[left] at (b0.west) {$x'$};
+\foreach \i/\k in {0/1,1/2,2/3,5/6} {\draw[->,thick] (a\i)--(a\k); \draw[->,thick] (b\i)--(b\k);}
+\foreach \i/\k in {0/1,1/2,2/3} {\node[above] at (\i+0.5,1) {$w_{\k}$}; \node[below] at (\i+0.5,-1) {$w_{\k}$};}
+\draw[->,thick] (3,1)--(3.65,1); \draw[->,thick] (3,-1)--(3.65,-1); \draw[->,thick] (4.35,1)--(a5); \draw[->,thick] (4.35,-1)--(b5);
+\node[above] at (5.5,1) {$w_{L-1}$}; \node[below] at (5.5,-1) {$w_{L-1}$};
+\node[st] (z) at (7.3,0) {};
+\draw[->,thick] (a6)--(z) node[midway,above right] {$w_L$}; \draw[->,thick] (b6)--(z) node[midway,below right] {$w_L$};
+\end{tikzpicture}
+\caption{The cells revealed on the event $\mathcal T$. The two paths have no state in common except the last one, so the $2L$ arcs form a tree with $2L+1$ states when directions are ignored.}
+\label{fig:tree}
+\end{figure}
+
+We need $\PP(\Good^c\mid\mathcal T)=O(n^{-1/5})$. Condition on the word and on the revealed cells, whose arcs form an undirected tree. All other cells keep their law, given the known targets in their rows. \phantomsection\label{nt:cyc}Explore from a state $x_0$ as in the definition of $\Good$, and add the arcs that are found, together with $x_0$, to this tree. For an undirected multigraph the \textit{cycle rank} is the number of edges minus the number of vertices plus the number of components. An arc whose cell is not among those revealed on $\mathcal T$ leaves the cycle rank unchanged if its target is new, and otherwise raises it by at most one. If the exploration has excess at least two, then its cycle rank is at least two, and so is that of the larger multigraph. Therefore at least two new cells have named targets. As in the proof of \cref{lem:explore}, with $2L+2$ additional named states, the probability of this is $O(n^{2/5}\cdot n^{-8/5})$, and summation over $x_0$ gives the claim.
+
+Consequently $\EE[\mathbf 1_{\Good}u(\pi)]\ge\PP(\mathcal T\cap\Good)\ge(1-O(n^{-1/5}))/n$. By \eqref{eq:moment} with two words, $\EE[\mathbf 1_{\Good}u(\pi)^2]\le(1/n+\zeta)^2$. Hence
+\[
+\EE\bigl[\mathbf 1_{\Good}(nu(\pi)-1)^2\bigr]\le(1+n\zeta)^2-2\bigl(1-O(n^{-1/5})\bigr)+1=O(n^{-1/5}),
+\]
+and Chebyshev's inequality gives $\PP(\Good\cap\{\pi\in B\})=O(n^{-1/5}(\log n)^2)$. Hence $\EE[\mathbf 1_{\Good}|B|]=O(n^{2-1/5}(\log n)^2)$, and \eqref{eq:B} follows from Markov's inequality.
+\end{proof}
+
+The bound \eqref{eq:two} extends to larger sets.
+
+\begin{lemma}\label{lem:extend}
+If the table satisfies \eqref{eq:two}, then $\PA(R_L(S)-R_{2L}(S)\ge2)\le|S|^4n^{-7/4}$ for every nonempty $S\subseteq V$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $R_L(S)-R_{2L}(S)\ge2$. The word $w_{L+1}\cdots w_{2L}$ maps $F_L(S)$ onto $F_{2L}(S)$. Either three elements of $F_L(S)$ have the same image, or there are two disjoint pairs of elements of $F_L(S)$ such that the elements of each pair have the same image. Choose one element of $S$ over each of these three or four elements. They form a set\phantomsection\label{nt:Sp} $S'\subseteq S$ with $|S'|=R_L(S')\in\{3,4\}$ and $R_{2L}(S')\le|S'|-2$. The number of subsets of $S$ of size three or four is at most $|S|^4$, and \eqref{eq:two} applies to each.
+\end{proof}
+
+\section{The first loss of rank}\label{sec:first}
+
+\leavevmode\phantomsection\label{nt:T1}Let $S\subseteq V$ have $k\ge2$ elements. Put $c_k=k(k-1)/2$ and
+\[
+T=T_S=\inf\{t\ge1:R_t(S)<k\},\qquad p(t)=\PA(T=t),\qquad q(t)=\PA(T>t).
+\]
+\phantomsection\label{nt:m}Let $m=\lfloor n^{1/4}\rfloor$ and
+\begin{equation}\label{eq:delta}
+\nu=(\log n)^{20}n^{-1/10},\qquad \delta_k=c_k\beta\nu+c_k^2n^{-7/4},\qquad \lambda_k=1-c_k\beta+2\delta_k .
+\end{equation}
+For $2\le k\le m$ we have $c_k\le n^{1/2}/2$ and therefore $\delta_k/(c_k\beta)=O(\nu+n^{-1/4})$. Hence
+\begin{equation}\label{eq:rate}
+n(1-\lambda_k)=(1+o(1))\,c_k\qquad\text{uniformly in }2\le k\le m .
+\end{equation}
+
+\begin{proposition}\label{prop:first}
+Let $n$ be large and let the table satisfy \eqref{eq:u}--\eqref{eq:two}. For every $S$ with $2\le|S|=k\le m$,
+\begin{align}
+p(t)&\le c_k\alpha\,q(t-L) &&(t\ge L), \label{eq:pup}\\
+p(t)&\ge c_k\beta\,q(t-L)-\delta_k\,q(t-2L) &&(t\ge2L), \label{eq:plow}\\
+q(t)&\le\lambda_k^{\,t-2L} &&(t\ge2L), \label{eq:tail}\\
+\EA T&\le(1+o(1))\,\frac n{c_k}, && \label{eq:ET}
+\end{align}
+where $o(1)$ depends only on $n$ and $r$.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(13.2,0) node[right] {time};
+\foreach \x/\l in {2/{t-2L},6.5/{t-L},11/{t}} \draw (\x,0.13)--(\x,-0.13) node[below] {$\l$};
+\draw[<->] (2,0.45)--(6.5,0.45) node[midway,above,align=center] {the $k$ states stay distinct;\\ by \eqref{eq:Q}, \eqref{eq:B} few pairs end in $B$};
+\draw[<->] (6.5,0.45)--(11,0.45) node[midway,above,align=center] {a pair meets at $t$:\\ probability $u(\pi)\approx1/n$};
+\draw[<->] (6.5,-0.95)--(11,-0.95) node[midway,below] {two losses here: at most $n^{-7/4}$ by \eqref{eq:two}};
+\end{tikzpicture}
+\caption{The three times in the proof of \cref{prop:first}. Pairs are counted at time $t-L$, and the exceptional pairs and double losses are controlled from time $t-2L$.}
+\label{fig:times}
+\end{figure}
+
+\begin{proof}
+\phantomsection\label{nt:Y}Let $t\ge L$. On the event $T>t-L$ let $Y_t$ be the number of pairs contained in $S$ whose states meet exactly at time $t$; on the complement put $Y_t=0$. If $T=t$, then some pair meets at time $t$, so $Y_t\ge\mathbf 1_{\{T=t\}}$. On $T>t-L$ the $k$ current states at time $t-L$ are distinct and form $c_k$ pairs, and the letters after time $t-L$ are independent of the past. Hence
+\begin{equation}\label{eq:EY}
+\EA Y_t=\EA\Bigl[\mathbf 1_{\{T>t-L\}}\sum_{\pi\subseteq F_{t-L}(S)}u(\pi)\Bigr],
+\end{equation}
+and \eqref{eq:u} gives \eqref{eq:pup}.
+
+Let $t\ge2L$; see \cref{fig:times}. Given the letters up to time $t-2L$ and $T>t-2L$, a fixed pair in $S$ is, at time $t-2L$, a pair $\pi_0$\phantomsection\label{nt:pi0} of distinct states, and the probability that $T>t-L$ and that the pair has moved to an element of $B$ at time $t-L$ is at most
+\[
+\sum_{\pi\in B}Q_L(\pi_0,\pi)\le|B|\,(\log n)^{20}n^{-2}\le\nu .
+\]
+Every pair outside $B$ contributes at least $\beta$ to the sum in \eqref{eq:EY}, so
+\begin{equation}\label{eq:EYlow}
+\EA Y_t\ge c_k\beta\bigl(q(t-L)-\nu\,q(t-2L)\bigr).
+\end{equation}
+
+Next we bound $\EA(Y_t-\mathbf 1_{\{T=t\}})$. We claim that, on $T>t-L$, $Y_t-\mathbf 1_{\{T=t\}}$ is at most the number of sets $\{\pi,\pi'\}$ of two different pairs contained in $S$ such that the states of $\pi$ and the states of $\pi'$ have both met by time $t$. If $T>t$, then $Y_t=0$. If $T=t$, the $Y_t$ pairs that meet at time $t$ give $Y_t(Y_t-1)/2\ge Y_t-1$ such sets. If $T<t$, choose a pair that meets at time $T$; together with each of the $Y_t$ pairs that meet at time $t$ it gives $Y_t$ such sets. For a fixed set $\{\pi,\pi'\}$ let $S'=\pi\cup\pi'$, so that $|S'|\in\{3,4\}$. On $T>t-L$ the states of $S'$ are still distinct at time $t-L$. If the states of $\pi$ and of $\pi'$ have both met by time $t$, then the rank of $S'$ at time $t$ is at most $|S'|-2$. Applying \eqref{eq:two} to $F_{t-2L}(S')$ and the letters after time $t-2L$, we see that the probability of this event is at most $n^{-7/4}q(t-2L)$. There are at most $c_k^2$ sets $\{\pi,\pi'\}$. Hence
+\[
+p(t)\ge\EA Y_t-c_k^2n^{-7/4}q(t-2L),
+\]
+and \eqref{eq:EYlow} gives \eqref{eq:plow}.
+
+Since $q$ does not increase, \eqref{eq:plow} implies
+\[
+q(t)=q(t-1)-p(t)\le(1-c_k\beta)\,q(t-1)+\delta_k\,q(t-2L)\qquad(t\ge2L).
+\]
+For large $n$ we have $0<\lambda_k<1$, and $\lambda_k^{1-2L}\le2$ because $L(1-\lambda_k)=O(n^{-1/2}\log n)$. The bound $q(t)\le\lambda_k^{t-2L}$ is trivial for $0\le t\le2L$. If $t>2L$ and it holds for all smaller times, then
+\[
+q(t)\le\lambda_k^{t-1-2L}\bigl(1-c_k\beta+\delta_k\lambda_k^{1-2L}\bigr)\le\lambda_k^{t-1-2L}(1-c_k\beta+2\delta_k)=\lambda_k^{t-2L}.
+\]
+This proves \eqref{eq:tail}. Summation over $t\ge0$ gives $\EA T\le2L+1/(1-\lambda_k)$, and \eqref{eq:ET} follows from \eqref{eq:rate}, since $Lc_k/n\to0$ uniformly.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+\phantomsection\label{nt:sigma}Let the table satisfy \eqref{eq:u}--\eqref{eq:two} and let $\sigma_k=\inf\{t\ge0:R_t(V)\le k\}$. Then
+\begin{equation}\label{eq:sigma}
+\EA\sigma_k\le\Bigl(\frac2k+o(1)\Bigr)n\quad(1\le k\le m),\qquad \EA\tau_S\le(2+o(1))\,n\quad(\emptyset\ne S\subseteq V),
+\end{equation}
+where $o(1)$ depends only on $n$ and $r$.
+\end{proposition}
+
+\begin{proof}
+Since $\tau_S\le\tau=\sigma_1$, only the first bound has to be proved.
+
+\textit{Ranks at most $m$.} The rank does not increase, so the times at which the rank of $V$ equals $j$ form an interval, possibly empty. If the rank $j\le m$ is visited, then by the Markov property at the first visit and \eqref{eq:ET} the mean number of steps spent at rank $j$ is at most $(1+o(1))n/c_j$. Since $\sum_{j=k+1}^m1/c_j=2/k-2/m$,
+\[
+\EA(\sigma_k-\sigma_m)\le(1+o(1))\,n\sum_{j=k+1}^m\frac1{c_j}\le\Bigl(\frac2k+o(1)\Bigr)n .
+\]
+
+\textit{Ranks above $m$.} \phantomsection\label{nt:h}Let $h=\lceil4n/c_m\rceil$ and observe the rank at the times $0,h,2h,\ldots$. Suppose that at one of these times the rank is $k'>m$. Among the current states choose $\lfloor k'/m\rfloor\ge k'/(2m)$ disjoint groups of $m$ states. By \eqref{eq:ET} and Markov's inequality each group has a loss within the next $h$ steps with probability at least $1/2$ for large $n$. The image of a union has at most as many elements as the images of its parts together, so the rank of the whole set decreases at least by the sum of the losses of the groups. By linearity of expectation, which needs no independence of the groups, the mean decrease during the $h$ steps is at least $k'/(4m)$. \phantomsection\label{nt:kappa}Let $\kappa$ be the first $i\ge0$ with $R_{ih}(V)\le m$. Then
+\[
+\EA\bigl[R_{ih}(V)\mathbf 1_{\{\kappa>i\}}\bigr]\le n\Bigl(1-\frac1{4m}\Bigr)^i,\qquad
+\PA(\kappa>i)\le\min\Bigl\{1,\frac nm\Bigl(1-\frac1{4m}\Bigr)^i\Bigr\},
+\]
+the first by induction on $i$ and the second because $R_{ih}(V)>m$ on $\kappa>i$. Summing over $i$ and splitting the sum at $\lceil4m\log(n/m)\rceil$ gives $\EA\kappa=O(m\log n)$. Therefore
+\[
+\EA\sigma_m\le h\,\EA\kappa=O\Bigl(\frac n{m^2}\cdot m\log n\Bigr)=O(n^{3/4}\log n)=o(n).\qedhere
+\]
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The upper bound is \cref{prop:upper} with $S=V$, together with \cref{prop:uniform}. For the lower bound fix an integer $k\ge2$ and let $S=\{1,\ldots,k\}$, with $n\ge k$. Since $\tau\ge\tau_S$, it is enough to bound $\EA\tau_S$ from below.
+
+\textit{No early loss.} Reveal the table along one word of length $L$ from the states of $S$, starting with nothing revealed. The set $S$ is fresh at time $0$, so by \eqref{eq:ledger} a loss requires a return. At most $kL$ cells are revealed and at most $k+kL$ states are named, so $\PP(T_S\le L)=O_k(L^2/n)$. By Markov's inequality, with high probability
+\begin{equation}\label{eq:early}
+\PA(T_S\le L)\le n^{-1/2}.
+\end{equation}
+
+\textit{Losses are separated.} Let the table satisfy \eqref{eq:u}--\eqref{eq:two}. For $s\ge L$ we apply \cref{lem:extend} to $F_{s-L}(S)$, which has at most $k$ elements, and to the letters after time $s-L$. Two losses are possible only if the rank is still at least $3$ at time $s-L$. Hence, by \cref{prop:upper},
+\begin{equation}\label{eq:sep}
+\begin{aligned}
+\PA\bigl(R_s(S)-R_{s+L}(S)\ge2\text{ for some }s\ge L\bigr)&\le\sum_{s\ge L}k^4n^{-7/4}\,\PA(\tau_S>s-L)\\
+&=k^4n^{-7/4}\,\EA\tau_S=O(k^4n^{-3/4}).
+\end{aligned}
+\end{equation}
+
+\leavevmode\phantomsection\label{nt:Ecal}Let $\mathcal E$ be the event that $T_S>L$ and that $R_s(S)-R_{s+L}(S)\le1$ for all $s\ge L$. By \eqref{eq:early} and \eqref{eq:sep}, with high probability $\PA(\mathcal E)\ge1-o_k(1)$, where $o_k(1)$ does not depend on the table. We claim that on $\mathcal E$ and $\tau_S<\infty$ every rank $j\in\{2,\ldots,k\}$ is visited and lasts for at least $L$ steps. This is clear for $j=k$. Let $2\le j<k$ and let $s+1$ be the first time at which the rank of $S$ is at most $j$. Then $s\ge L$ and $R_s(S)\ge j+1$. On $\mathcal E$ we get $R_{s+L}(S)\ge j$, so the rank equals $j$ at the $L$ times $s+1,\ldots,s+L$.
+
+\textit{Time spent at one rank.} For any set $S'$ of $j$ states, $2\le j\le k$, we sum \eqref{eq:pup} over $t\ge L$. As $\EA T_{S'}<\infty$ by \eqref{eq:ET},
+\begin{equation}\label{eq:hold}
+\PA(T_{S'}\ge L)\le c_j\alpha\,\EA T_{S'} .
+\end{equation}
+We apply this to the set of current states at the first visit to rank $j$, with the letters used after it. The mean number of steps that $S$ spends at rank $j$ is therefore at least $1/(c_j\alpha)$ times the probability that rank $j$ is visited and lasts at least $L$ steps, and this probability is at least $\PA(\mathcal E)$. Summing over $j$ gives, with high probability,
+\[
+\frac{\EA\tau}n\ge\frac{\EA\tau_S}n\ge\frac{\PA(\mathcal E)}{n\alpha}\sum_{j=2}^k\frac1{c_j}=(1-o_k(1))\Bigl(2-\frac2k\Bigr).
+\]
+\phantomsection\label{nt:eps}Given $\varepsilon>0$, choose $k$ with $2/k<\varepsilon/2$ and then let $n\to\infty$. This shows that $\EA\tau/n\ge2-\varepsilon$ with high probability.
+\end{proof}
+
+\section{The limit law}\label{sec:law}
+
+\begin{proof}[Proof of \cref{thm:law}]
+\phantomsection\label{nt:g}Write $g(y)=\PA(\tau>yn)$ for $y\ge0$, and $\Theta(y)=1$ for $y\le0$. The upper bound in \cref{prop:upper} came from comparing the time at each rank with a geometric variable. This comparison also bounds $g$ from above by $\Theta$, up to a small error, and since the means of $\tau/n$ and $Z$ agree asymptotically by \cref{thm:main}, the two functions must be close.
+
+\textit{A one-sided bound.} Let the table satisfy \eqref{eq:u}--\eqref{eq:two} and fix $k\ge2$. \phantomsection\label{nt:Gj}Let $D_2,\ldots,D_k$ be independent random variables with $\PP(D_j>t)=\lambda_j^{\,t}$ for all integers $t\ge0$. By \eqref{eq:tail}, applied at the first visit to rank $j$, the number of steps that $V$ spends at rank $j$, conditionally on everything before this visit, is stochastically dominated by $2L+D_j$. By induction over the ranks $k,k-1,\ldots,2$, the time $\tau-\sigma_k$ is stochastically dominated by $\sum_{j=2}^k(2L+D_j)$. We put $\vartheta=k^{-1/2}$\phantomsection\label{nt:vartheta} and obtain
+\begin{equation}\label{eq:split}
+g(y)\le\PA(\sigma_k>\vartheta n)+\PP\Bigl(\sum_{j=2}^k(2L+D_j)>(y-\vartheta)n\Bigr).
+\end{equation}
+The first term is at most $2k^{-1/2}+o_k(1)$ by \eqref{eq:sigma} and Markov's inequality. By \eqref{eq:rate}, $D_j/n$ converges in law to $X_j$ for every fixed $j$, so $\frac1n\sum_{j=2}^k(2L+D_j)$ converges in law to $X_2+\cdots+X_k$. The distribution function of this sum is continuous, hence the second term of \eqref{eq:split} is at most
+\[
+\PP(X_2+\cdots+X_k>y-\vartheta)+o_k(1)\le\Theta(y-\vartheta)+o_k(1),
+\]
+uniformly in $y\ge0$. Thus
+\[
+\sup_{y\ge0}\,(g(y)-\Theta(y))\le2k^{-1/2}+\sup_{y\ge0}\bigl(\Theta(y-k^{-1/2})-\Theta(y)\bigr)+o_k(1).
+\]
+The function $\Theta$ is uniformly continuous. Letting first $n\to\infty$ and then $k\to\infty$, we find numbers $\varepsilon_n\to0$, depending only on $n$ and $r$, such that
+\begin{equation}\label{eq:oneside}
+g(y)\le\Theta(y)+\varepsilon_n\qquad(y\ge0)
+\end{equation}
+for all tables that satisfy \eqref{eq:u}--\eqref{eq:two}.
+
+\textit{Tails.} Let $K\ge1$ be an integer.\phantomsection\label{nt:K} By the Markov property at time $Kn$ and \eqref{eq:sigma},
+\begin{equation}\label{eq:tails}
+\int_K^\infty g(y)\,dy=\EA\Bigl(\frac\tau n-K\Bigr)^+\le\PA(\tau>Kn)\,\max_{S}\frac{\EA\tau_S}n\le\frac{(2+o(1))^2}K .
+\end{equation}
+
+\textit{Conclusion.} We have $\int_0^\infty g=\EA\tau/n$ and $\int_0^\infty\Theta=\EE Z=2$. Since $|z|=2z^+-z$ for real $z$,
+\[
+\int_0^\infty|g-\Theta|\,dy=2\int_0^\infty(g-\Theta)^+dy+2-\frac{\EA\tau}n\le2K\varepsilon_n+\frac{2(2+o(1))^2}K+\Bigl(2-\frac{\EA\tau}n\Bigr)
+\]
+for all tables that satisfy \eqref{eq:u}--\eqref{eq:two}. By \cref{thm:main} the last term tends to $0$ in probability. We let $n\to\infty$ and then $K\to\infty$, and the first statement is proved.
+
+The function $\Theta$ is continuous and $g$ is monotone. Hence $g\to\Theta$ in $L^1$ implies uniform convergence on $[0,\infty)$, and the convergence in probability is preserved. At $y=t/n$ with $t$ an integer, $g(t/n)=\PA(\tau>t)$. For the moments, \eqref{eq:sigma} and Markov's inequality give $\PA(\tau_S>5n)\le1/2$ for all $S$ when $n$ is large, and by the Markov property $\PA(\tau>5in)\le2^{-i}$ for every integer $i\ge1$. So $g$ has an exponential tail that does not depend on $n$ or on the table, and $\EA(\tau/n)^p=\int_0^\infty py^{p-1}g(y)\,dy$ converges in probability to $\EE Z^p$. Finally
+\[
+\operatorname{Var}Z=\sum_{j\ge2}\frac4{j^2(j-1)^2}=4\sum_{j\ge2}\Bigl(\frac1{j-1}-\frac1j\Bigr)^2=4\Bigl(\frac{\pi^2}6+\frac{\pi^2}6-1-2\Bigr)=\frac{4\pi^2}3-12 .\qedhere
+\]
+\end{proof}
+
+\section{A numerical illustration}\label{sec:num}
+
+\Cref{tab:sim} shows, for a few values of $r$ and $n$, the mean of $\tau/n$ over $400$ random words for each of ten random tables. The numbers come from one run of the script \texttt{simulate.py} with the seed that is fixed in it. The means for single tables lie on both sides of $2$ and vary considerably from table to table. This is not sampling error: by \cref{thm:law} the standard deviation of $\tau/n$ is about $1.08$, so a mean over $400$ words has a standard error of about $0.05$. The error terms in our proof of \cref{thm:main} are of order $1/\log n$, and the simulation says nothing about the true rate.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$r$ & $n$ & mean of $\tau/n$ for ten tables & median \\
+\midrule
+2 & 50 & 2.73\, 1.15\, 2.40\, 2.41\, 1.86\, 1.94\, 2.25\, 2.79\, 1.71\, 2.32 & 2.29 \\
+2 & 100 & 2.61\, 1.95\, 1.80\, 2.12\, 1.81\, 1.72\, 2.81\, 2.58\, 1.29\, 1.79 & 1.88 \\
+2 & 200 & 1.86\, 1.93\, 1.83\, 2.85\, 2.50\, 2.04\, 1.56\, 1.90\, 1.81\, 1.97 & 1.92 \\
+2 & 400 & 1.48\, 2.12\, 2.21\, 2.05\, 2.42\, 1.95\, 2.34\, 1.87\, 1.86\, 1.92 & 2.00 \\
+3 & 100 & 1.68\, 1.61\, 2.21\, 2.30\, 2.02\, 1.88\, 1.93\, 2.11\, 2.26\, 2.00 & 2.01 \\
+3 & 400 & 1.77\, 1.97\, 1.99\, 2.10\, 2.06\, 1.92\, 2.16\, 1.78\, 1.87\, 1.82 & 1.94 \\
+\bottomrule
+\end{tabular}
+\caption{Simulated means of $\tau/n$ for random tables with distinct targets in each row, $400$ words for each table. All words synchronized within $40n$ steps.}
+\label{tab:sim}
+\end{table}
+
+\Cref{fig:law} compares the law of $\tau/n$ for one further table with $r=2$ and $n=400$, estimated from $2000$ words, with the limit $\Theta$. For this table the mean of $\tau/n$ is $1.75$, and the points lie below the limit curve for most $y$, in line with the smaller mean.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=4.4cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(6.3,0) node[right] {$y$};
+\draw[->] (0,0)--(0,1.1);
+\foreach \x in {1,2,3,4,5,6} \draw (\x,0.012)--(\x,-0.012) node[below] {$\x$};
+\foreach \y/\l in {0.5/{0.5},1/{1}} \draw (0.03,\y)--(-0.03,\y) node[left] {$\l$};
+\draw[thick] (0.00,1.000)--(0.10,1.000)--(0.20,1.000)--(0.30,1.000)--(0.40,1.000)--(0.50,0.998)--(0.60,0.990)--(0.70,0.975)--(0.80,0.949)--(0.90,0.914)--(1.00,0.872)--(1.10,0.824)--(1.20,0.772)--(1.30,0.719)--(1.40,0.666)--(1.50,0.615)--(1.60,0.565)--(1.70,0.518)--(1.80,0.473)--(1.90,0.432)--(2.00,0.394)--(2.10,0.358)--(2.20,0.326)--(2.30,0.296)--(2.40,0.268)--(2.50,0.243)--(2.60,0.221)--(2.70,0.200)--(2.80,0.181)--(2.90,0.164)--(3.00,0.149)--(3.10,0.135)--(3.20,0.122)--(3.30,0.110)--(3.40,0.100)--(3.50,0.090)--(3.60,0.082)--(3.70,0.074)--(3.80,0.067)--(3.90,0.061)--(4.00,0.055)--(4.10,0.050)--(4.20,0.045)--(4.30,0.041)--(4.40,0.037)--(4.50,0.033)--(4.60,0.030)--(4.70,0.027)--(4.80,0.025)--(4.90,0.022)--(5.00,0.020)--(5.10,0.018)--(5.20,0.017)--(5.30,0.015)--(5.40,0.014)--(5.50,0.012)--(5.60,0.011)--(5.70,0.010)--(5.80,0.009)--(5.90,0.008)--(6.00,0.007);
+\foreach \x/\y in {0.25/1.000,0.50/0.996,0.75/0.935,1.00/0.797,1.25/0.650,1.50/0.506,1.75/0.395,2.00/0.299,2.25/0.222,2.50/0.169,2.75/0.125,3.00/0.092,3.25/0.069,3.50/0.053,3.75/0.040,4.00/0.033,4.25/0.029,4.50/0.024,4.75/0.018,5.00/0.011,5.25/0.011,5.50/0.006,5.75/0.005,6.00/0.003} \draw[fill=white] (\x,\y) circle (1.6pt);
+\end{tikzpicture}
+\caption{The limit $\Theta(y)$ (curve) and the proportion of words with $\tau>yn$ among $2000$ random words for one table with $r=2$ and $n=400$ (circles).}
+\label{fig:law}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item How large is $\EA\tau/n-2$ for a typical table? The simulation suggests that at $n=400$ the fluctuations from table to table are still of order $10^{-1}$. Is there an exponent $\gamma>0$\phantomsection\label{nt:gamma} such that $n^\gamma(\EA\tau/n-2)$ has a nondegenerate limit law? Our proof gives an error of order $1/\log n$, because the moment method of \cref{sec:uniform} with $J$ words on one table separates $u(\pi)$ from $1/n$ only by the factor $1\pm1/\log n$ in \eqref{eq:alpha}.
+\item Does \cref{thm:main} hold uniformly in the size of the alphabet, that is, for $r=r(n)$ growing with $n$ in the range $2\le r\le n$? The constants in our error terms depend on $r$, and the scales in \eqref{eq:scales} degenerate when $r>n^{1/5}$: then $\ell=0$, and \cref{lem:explore} gives nothing.
+\item Suppose that $f_1$ is a uniform random map and $f_2,\ldots,f_r$ are independent uniform permutations of $V$. A pair can then meet only when the letter $1$ is used, so one expects a pair to meet at a given step with probability about $1/(rn)$. Is the limit of $\EA\tau/n$ equal to $2r$? The proofs in \cref{sec:expose,sec:uniform} use that different rows of the table are independent, which is not the case here.
+\item For fixed $k$, the partition of $\{1,\ldots,k\}$ into the sets of states that have met by time $\lfloor yn\rfloor$ is a random process in $y$. The proof of \cref{prop:first} bounds from both sides the probability that a given pair is the first to meet at a given time, and we expect that for a typical table this process is close in law to Kingman's $k$-coalescent; we do not pursue this here. The partition of all of $V$ is not covered by such an argument. What is the joint limit of the class sizes $|F_{\lfloor yn\rfloor}^{-1}(x)|/n$, $x\in F_{\lfloor yn\rfloor}(V)$, as a process in $y>0$?
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is required for the proofs. The source files, the compiled paper and the short script \texttt{simulate.py}, which produces the numbers in \cref{sec:num}, are at \url{https://github.com/yspennstate/the-synchronization-time-of-a-random-automaton-under-random-words}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Matteo Quattropani and Federico Sau, whose paper~\cite{QS} contains the conjecture proved here, and Yilin Cheng, whose estimates for pairs in~\cite{Cheng} are the starting point of the proof.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which \cite[Conjecture~2.7]{QS} was taken, and directed the work of the agents. Results known before this work are the theorems of Quattropani and Sau~\cite{QS} on independent words, the theorems of Cheng~\cite{Cheng} on pairs under a common word, whose method is used in \cref{sec:expose,sec:uniform}, and the results on independent random maps in~\cite{DS,GHS}, as cited; \cref{thm:main,thm:law} are the contribution of this paper.
+Five AI agents worked on this paper in succession. An OpenAI Codex agent developed the proof of \cref{thm:main}, including the estimates \eqref{eq:u}--\eqref{eq:two} and the comparison in \cref{prop:first}, and tested parts of it by computer in small cases. A second OpenAI Codex agent, which was given only the statement and the written proof, audited it. The run records of these two agents do not name the model. A Claude (Anthropic) agent checked this proof line by line. A second Claude agent (Claude Opus 5.6) derived every step again, simplified the lower bound, proved \cref{thm:law}, compared the proof with that of~\cite{Cheng}, wrote the script \texttt{simulate.py}, searched the literature and drafted the manuscript. A third Claude agent (Claude Fable 5.2) derived the lower bound and the proof of \cref{thm:law} once more, compared the bibliography with the records of the publishers and of arXiv, and finished the manuscript. The simulation of \cref{sec:num} is an illustration and is not used in any proof.
+No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[ABP20]{ABP} L.~Addario-Berry, B.~Balle and G.~Perarnau, \emph{Diameter and stationary distribution of random $r$-out digraphs}, Electron.\ J.\ Combin.\ 27 (2020), no.~3, Paper 3.28. \url{https://doi.org/10.37236/9485}.
+
+\bibitem[ACHQ24]{ACHQ} L.~Avena, F.~Capannoli, R.~S.~Hazra and M.~Quattropani, \emph{Meeting, coalescence and consensus time on random directed graphs}, Ann.\ Appl.\ Probab.\ 34 (2024), no.~5, 4940--4997. \url{https://doi.org/10.1214/24-aap2087}; \url{https://arxiv.org/abs/2308.01832}.
+
+\bibitem[Ber16]{Berlinkov} M.~V.~Berlinkov, \emph{On the probability of being synchronizable}, in: Algorithms and Discrete Applied Mathematics (CALDAM 2016), Lecture Notes in Comput.\ Sci.\ 9602, Springer, 2016, 73--84. \url{https://doi.org/10.1007/978-3-319-29221-2_7}; expanded version \url{https://arxiv.org/abs/1304.5774}.
+
+\bibitem[BN18]{BN} M.~V.~Berlinkov and C.~Nicaud, \emph{Synchronizing random almost-group automata}, in: Implementation and Application of Automata, Lecture Notes in Comput.\ Sci., Springer, 2018, 84--96. \url{https://doi.org/10.1007/978-3-319-94812-6_8}; \url{https://arxiv.org/abs/1805.02154}.
+
+\bibitem[CD17]{CD} X.~S.~Cai and L.~Devroye, \emph{The graph structure of a deterministic automaton chosen at random}, Random Structures Algorithms 51 (2017), no.~3, 428--458. \url{https://doi.org/10.1002/rsa.20707}; \url{https://arxiv.org/abs/1504.06238}.
+
+\bibitem[\v{C}er64]{Cerny} J.~\v{C}ern\'y, \emph{Pozn\'amka k homog\'ennym experimentom s kone\v{c}n\'ymi automatmi}, Mat.-Fyz.\ \v{C}asopis 14 (1964), 208--216. \url{https://dml.cz/handle/10338.dmlcz/126647}.
+
+\bibitem[CP25]{CP} G.~Chapuy and G.~Perarnau, \emph{Short synchronizing words for random automata}, ACM Trans.\ Algorithms 21 (2025), no.~4. \url{https://doi.org/10.1145/3736722}; \url{https://arxiv.org/abs/2207.14108}.
+
+\bibitem[CP26]{CP26} G.~Chapuy and G.~Perarnau, \emph{Composition of random functions and word reconstruction}, arXiv:2603.28936, 2026. \url{https://arxiv.org/abs/2603.28936}.
+
+\bibitem[Che26]{Cheng} Y.~Cheng, \emph{Polynomial-time learning of random automata from one label per word}, arXiv:2611.32959v1, 2026. \url{https://arxiv.org/abs/2611.32959v1}.
+
+\bibitem[DS02]{DS} A.~Dalal and E.~Schmutz, \emph{Compositions of random functions on a finite set}, Electron.\ J.\ Combin.\ 9 (2002), no.~1, Research Paper 26. \url{https://doi.org/10.37236/1642}.
+
+\bibitem[Don91]{Donnelly} P.~Donnelly, \emph{Weak convergence to a Markov chain with an entrance boundary: ancestral processes in population genetics}, Ann.\ Probab.\ 19 (1991), no.~3, 1102--1117. \url{https://doi.org/10.1214/aop/1176990336}.
+
+\bibitem[FR17]{FR} B.~Fish and L.~Reyzin, \emph{Open problem: meeting times for learning random automata}, in: Conference on Learning Theory, Proc.\ Mach.\ Learn.\ Res.\ 65, 2017, 8--11. \url{https://proceedings.mlr.press/v65/fish17a.html}.
+
+\bibitem[GV24]{GV} B.~Gerencs\'er and Zs.~V\'arkonyi, \emph{Fast synchronization of inhomogenous random automata}, Inform.\ and Comput.\ 296 (2024), 105129. \url{https://doi.org/10.1016/j.ic.2023.105129}; \url{https://arxiv.org/abs/2206.05043}.
+
+\bibitem[GHS02]{GHS} W.~M.~Y.~Goh, P.~Hitczenko and E.~Schmutz, \emph{Iterating random functions on a finite set}, arXiv:math/0207276, 2002. \url{https://arxiv.org/abs/math/0207276}.
+
+\bibitem[Gus14]{Gusev} V.~V.~Gusev, \emph{Synchronizing automata with random inputs}, in: Developments in Language Theory, Lecture Notes in Comput.\ Sci., Springer, 2014, 68--75. \url{https://doi.org/10.1007/978-3-319-09698-8_7}; \url{https://arxiv.org/abs/1404.6731}.
+
+\bibitem[Kin82]{Kingman} J.~F.~C.~Kingman, \emph{The coalescent}, Stochastic Process.\ Appl.\ 13 (1982), no.~3, 235--248. \url{https://doi.org/10.1016/0304-4149(82)90011-4}.
+
+\bibitem[Mar23]{Martinsson} A.~Martinsson, \emph{Synchronizing random automata through repeated `a' inputs}, arXiv:2306.09040, 2023. \url{https://arxiv.org/abs/2306.09040}.
+
+\bibitem[MP08]{MP} J.~K.~McSweeney and B.~G.~Pittel, \emph{Expected coalescence time for a nonuniform allocation process}, Adv.\ in Appl.\ Probab.\ 40 (2008), no.~4, 1002--1032. \url{https://doi.org/10.1239/aap/1231340162}; \url{https://arxiv.org/abs/0809.4233}.
+
+\bibitem[Nic16]{Nicaud} C.~Nicaud, \emph{Fast synchronization of random automata}, in: Approximation, Randomization, and Combinatorial Optimization, LIPIcs 60, 2016, 43:1--43:12. \url{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2016.43}; \url{https://arxiv.org/abs/1404.6962}.
+
+\bibitem[Nic19]{NicaudJ} C.~Nicaud, \emph{The \v{C}ern\'y conjecture holds with high probability}, J.\ Autom.\ Lang.\ Comb.\ 24 (2019), 343--365. \url{https://doi.org/10.25596/jalc-2019-343}.
+
+\bibitem[Oli12]{OliveiraR} R.~I.~Oliveira, \emph{On the coalescence time of reversible random walks}, Trans.\ Amer.\ Math.\ Soc.\ 364 (2012), no.~4, 2109--2128. \url{https://doi.org/10.1090/S0002-9947-2011-05523-6}; \url{https://arxiv.org/abs/1009.0664}.
+
+\bibitem[Oli13]{Oliveira} R.~I.~Oliveira, \emph{Mean field conditions for coalescing random walks}, Ann.\ Probab.\ 41 (2013), no.~5, 3420--3461. \url{https://doi.org/10.1214/12-AOP813}; \url{https://arxiv.org/abs/1109.5684}.
+
+\bibitem[QS23]{QS} M.~Quattropani and F.~Sau, \emph{On the meeting of random walks on random DFA}, Stochastic Process.\ Appl.\ 166 (2023), 104225. \url{https://doi.org/10.1016/j.spa.2023.104225}; \url{https://arxiv.org/abs/2204.02827v2}.
+
+\bibitem[ST11]{ST} E.~Skvortsov and E.~Tipikin, \emph{Experimental study of the shortest reset word of random automata}, in: Implementation and Application of Automata, Lecture Notes in Comput.\ Sci., Springer, 2011, 290--298. \url{https://doi.org/10.1007/978-3-642-22256-6_27}; \url{https://arxiv.org/abs/1105.1704}.
+
+\bibitem[Szy26]{Szykula} M.~Szyku{\l}a, \emph{Synchronizing automata: open problems}, arXiv:2608.24245, 2026. \url{https://arxiv.org/abs/2608.24245}.
+
+\bibitem[Tav84]{Tavare} S.~Tavar\'e, \emph{Line-of-descent and genealogical processes, and their applications in population genetics models}, Theoret.\ Population Biol.\ 26 (1984), no.~2, 119--164. \url{https://doi.org/10.1016/0040-5809(84)90027-3}.
+
+\bibitem[Vol22]{Volkov} M.~V.~Volkov, \emph{Synchronization of finite automata}, Russian Math.\ Surveys 77 (2022), no.~5, 819--891. \url{https://doi.org/10.4213/rm10005e}.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$r$, $n$, $V$ & Number of letters, number of states, set $\{1,\ldots,n\}$ of states & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:table]{p.~\pageref*{nt:table}}} \\
+$x$, $a$ & A state; a letter in $\{1,\ldots,r\}$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:table]{p.~\pageref*{nt:table}}} \\
+$f_a(x)$, $A$ & Target of the state $x$ under the letter $a$; the table of all targets & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:table]{p.~\pageref*{nt:table}}} \\
+cell, row, target & Pair $(x,a)$ of a state and a letter; the $r$ cells of one state; the state $f_a(x)$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:table]{p.~\pageref*{nt:table}}} \\
+$w_t$, $F_t$ & Independent uniform letters; the map $f_{w_t}\circ\cdots\circ f_{w_1}$ applied by the first $t$ letters & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:word]{p.~\pageref*{nt:word}}} \\
+$t$ & A time, counted in letters & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:word]{p.~\pageref*{nt:word}}} \\
+$S$, $R_t(S)$ & Nonempty set of states; its rank $|F_t(S)|$ at time $t$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:rank]{p.~\pageref*{nt:rank}}} \\
+$\tau_S$, $\tau$ & Synchronization time of $S$, the first time of rank one; $\tau=\tau_V$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:rank]{p.~\pageref*{nt:rank}}} \\
+$\PP$, $\EE$, $\PA$, $\EA$ & Probability and expectation over the table and the letters; over the letters for a fixed table $A$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:prob]{p.~\pageref*{nt:prob}}} \\
+synchronizing word & Word $w_1\cdots w_t$ with $R_t(V)=1$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:prob]{p.~\pageref*{nt:prob}}} \\
+$j$ & A value of the rank; index of $X_j$, $D_j$ and $c_j$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}} \\
+$X_j$, $Z$, $\Theta(y)$ & Independent exponential variables with mean $2/(j(j-1))$; their sum; the tail $\PP(Z>y)$, equal to $1$ for $y\le0$ & \mbox{\cref{sec:intro}} & (\ref*{eq:theta}), \mbox{\hyperref[eq:theta]{p.~\pageref*{eq:theta}}} \\
+$y$ & Real number, a time divided by $n$ & \mbox{\cref{sec:intro}} & (\ref*{eq:theta}), \mbox{\hyperref[eq:theta]{p.~\pageref*{eq:theta}}} \\
+$W_1$, $\mu$, $\mu'$ & Wasserstein distance of two laws $\mu$, $\mu'$ on $[0,\infty)$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:W1]{p.~\pageref*{nt:W1}}} \\
+$p$ & In \cref{thm:law} and its proof, the exponent of a moment, $p\ge1$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:law}, \mbox{\hyperref[thm:law]{p.~\pageref*{thm:law}}} \\
+$\pi^2$ & In the variance of $Z$ in \cref{thm:law}, the square of the number $3.14159\ldots$; everywhere else $\pi$ is a pair of states & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:law}, \mbox{\hyperref[thm:law]{p.~\pageref*{thm:law}}} \\
+$\log$, $O(\cdot)$, $o(1)$, $O_k$, $o_k$ & Natural logarithm; bounds with constants depending only on $r$, or also on $k$ when $k$ is shown & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}} \\
+high probability & Probability tending to $1$ as $n\to\infty$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}} \\
+$\mathbf 1_{\mathcal A}$, $z^+$ & Indicator of the event $\mathcal A$; positive part $\max\{z,0\}$ of a real number $z$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}} \\
+$d$, $L$, $\ell$, $J$, $M$ & Half the length of a trial; time lag $4d+1$; depth of a short exploration; number of words used on one table; bound for the number of named states. Here $\log_r$ is the logarithm to the base $r$ & \mbox{\cref{sec:expose}} & (\ref*{eq:scales}), \mbox{\hyperref[nt:scales]{p.~\pageref*{nt:scales}}} \\
+named state, return & State prescribed in advance or occurring in a revealed cell; revealing of a cell whose target was already named & \mbox{\cref{sec:expose}} & Sec.~\ref*{sec:expose}, \mbox{\hyperref[nt:named]{p.~\pageref*{nt:named}}} \\
+$h$ & In \cref{sec:intro,sec:expose}, the number of states in a given set & \mbox{\cref{sec:expose}} & Sec.~\ref*{sec:expose}, \mbox{\hyperref[nt:named]{p.~\pageref*{nt:named}}} \\
+exploration, excess, $\Good$ & Breadth-first revealing of the cells at distance less than $\ell$ from a state; number of its arcs that lead to no new state; event that every excess is at most one & \mbox{\cref{sec:expose}} & Sec.~\ref*{sec:expose}, \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+$H$ & Set of at most $M$ states; in a trial, the set of states named at its beginning & \mbox{\cref{sec:expose}} & Lem.~\ref*{lem:explore}, \mbox{\hyperref[lem:explore]{p.~\pageref*{lem:explore}}} \\
+current state, safe, trial, fresh & Position of a starting state at a given time; condition on the revealed cells under which a trial may begin; $2d$ consecutive steps; no cell revealed in the rows of the current states & \mbox{\cref{sec:expose}} & Sec.~\ref*{sec:expose}, \mbox{\hyperref[nt:trial]{p.~\pageref*{nt:trial}}} \\
+$\eta$ & Bound for the probability that a trial does not end in a fresh set & \mbox{\cref{sec:expose}} & (\ref*{eq:eta}), \mbox{\hyperref[eq:eta]{p.~\pageref*{eq:eta}}} \\
+$\xi_t$, $\xi'_t$ & Trajectories of two starting states during a trial & \mbox{\cref{sec:expose}} & Lem.~\ref*{lem:trial}, \mbox{\hyperref[nt:traj]{p.~\pageref*{nt:traj}}} \\
+loss & Decrease of the rank by one & \mbox{\cref{sec:expose}} & Sec.~\ref*{sec:expose}, \mbox{\hyperref[nt:loss]{p.~\pageref*{nt:loss}}} \\
+$t_0$, $R_t$, $U_t$, $N_t$ & Time at which the current states are fresh; then the number of current states, the number of them with a revealed cell in their row after step $t$, and the number of returns in step $t$ & \mbox{\cref{sec:expose}} & Lem.~\ref*{lem:ledger}, \mbox{\hyperref[nt:ledger]{p.~\pageref*{nt:ledger}}} \\
+$\pi$, $\pi'$, pair, meet & Sets $\{x,x'\}$ of two distinct states; two states meet at time $t$ if their positions agree at time $t$ and differ at time $t-1$ & \mbox{\cref{sec:uniform}} & Sec.~\ref*{sec:uniform}, \mbox{\hyperref[nt:pairs]{p.~\pageref*{nt:pairs}}} \\
+$Q_L(\pi,\pi')$, $u(\pi)$ & Probability under $\PA$ that $\pi$ has not met up to time $L$ and is then at $\pi'$; that the states of $\pi$ meet exactly at time $L$ & \mbox{\cref{sec:uniform}} & Sec.~\ref*{sec:uniform}, \mbox{\hyperref[nt:pairs]{p.~\pageref*{nt:pairs}}} \\
+$\alpha$, $\beta$, $B$ & The numbers $(1\pm1/\log n)/n$; the set of pairs with $u(\pi)<\beta$ & \mbox{\cref{sec:uniform}} & (\ref*{eq:alpha}), \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}} \\
+stopped word & Word for which a trial is needed while the revealed part is not safe & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:stop]{p.~\pageref*{nt:stop}}} \\
+$\zeta$ & Bound for the probability that no fresh set is obtained or that two returns follow it & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}} \\
+$W(A)$, $W^+$, $W^*$ & Probability under $\PA$ of the event under consideration; its bound for one word given the revealed part; the bound claimed for the table & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}} \\
+$J'$ & A number of words, $1\le J'\le J$ & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:Wplus]{p.~\pageref*{nt:Wplus}}} \\
+$\mathcal T$ & Event that the two paths of length $L$ from the states of a pair have no return before their common last state & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+cycle rank, $x_0$ & Number of edges minus number of vertices plus number of components of a multigraph; the state from which an exploration starts & \mbox{\cref{sec:uniform}} & Prop.~\ref*{prop:uniform}, \mbox{\hyperref[nt:cyc]{p.~\pageref*{nt:cyc}}} \\
+$S'$ & A further set of states: a subset of $S$ with three or four elements in \cref{sec:uniform,sec:first}, a set of $j$ states in \cref{sec:lower} & \mbox{\cref{sec:uniform}} & Lem.~\ref*{lem:extend}, \mbox{\hyperref[nt:Sp]{p.~\pageref*{nt:Sp}}} \\
+$k$, $c_k$ & Number of elements of $S$, or a level of the rank; the number $k(k-1)/2$ of pairs in a set of $k$ states & \mbox{\cref{sec:first}} & Sec.~\ref*{sec:first}, \mbox{\hyperref[nt:T1]{p.~\pageref*{nt:T1}}} \\
+$T$, $T_S$ & Time of the first loss of rank of $S$ & \mbox{\cref{sec:first}} & Sec.~\ref*{sec:first}, \mbox{\hyperref[nt:T1]{p.~\pageref*{nt:T1}}} \\
+$p(t)$, $q(t)$ & The probabilities $\PA(T=t)$ and $\PA(T>t)$ & \mbox{\cref{sec:first}} & Sec.~\ref*{sec:first}, \mbox{\hyperref[nt:T1]{p.~\pageref*{nt:T1}}} \\
+$m$ & The integer $\lfloor n^{1/4}\rfloor$, the largest size of a set in \cref{prop:first} & \mbox{\cref{sec:first}} & Sec.~\ref*{sec:first}, \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}} \\
+$\nu$, $\delta_k$, $\lambda_k$ & Bound for the probability of arriving in $B$; error term of the lower bound for $p(t)$; ratio of the geometric bound for $q(t)$ & \mbox{\cref{sec:first}} & (\ref*{eq:delta}), \mbox{\hyperref[eq:delta]{p.~\pageref*{eq:delta}}} \\
+$Y_t$ & Number of pairs in $S$ that meet exactly at time $t$, counted on $T>t-L$ & \mbox{\cref{sec:first}} & Prop.~\ref*{prop:first}, \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}} \\
+$\pi_0$ & Position at time $t-2L$ of a pair contained in $S$ & \mbox{\cref{sec:first}} & Prop.~\ref*{prop:first}, \mbox{\hyperref[nt:pi0]{p.~\pageref*{nt:pi0}}} \\
+$\sigma_k$ & First time at which the rank of $V$ is at most $k$ & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:upper}, \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+$h$, $k'$ & In \cref{sec:upper}, the length $\lceil4n/c_m\rceil$ of a block of steps; a rank above $m$ at the beginning of a block & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:upper}, \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}} \\
+$\kappa$ & Number of blocks before the rank of $V$ is at most $m$ & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:upper}, \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}} \\
+$\mathcal E$ & Event that $S$ has no loss up to time $L$ and never two losses within $L$ steps after time $L$ & \mbox{\cref{sec:lower}} & Sec.~\ref*{sec:lower}, \mbox{\hyperref[nt:Ecal]{p.~\pageref*{nt:Ecal}}} \\
+$\varepsilon$ & A positive number & \mbox{\cref{sec:lower}} & Sec.~\ref*{sec:lower}, \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}} \\
+$g(y)$ & The probability $\PA(\tau>yn)$ & \mbox{\cref{sec:law}} & Sec.~\ref*{sec:law}, \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}} \\
+$D_j$ & Independent geometric variables with $\PP(D_j>t)=\lambda_j^{\,t}$ & \mbox{\cref{sec:law}} & Sec.~\ref*{sec:law}, \mbox{\hyperref[nt:Gj]{p.~\pageref*{nt:Gj}}} \\
+$\vartheta$ & The threshold $k^{-1/2}$ for $\sigma_k/n$ & \mbox{\cref{sec:law}} & Sec.~\ref*{sec:law}, \mbox{\hyperref[nt:vartheta]{p.~\pageref*{nt:vartheta}}} \\
+$\varepsilon_n$ & Numbers tending to $0$ that bound $g-\Theta$ from above & \mbox{\cref{sec:law}} & (\ref*{eq:oneside}), \mbox{\hyperref[eq:oneside]{p.~\pageref*{eq:oneside}}} \\
+$K$ & Integer at which the integrals over $y$ are cut & \mbox{\cref{sec:law}} & Sec.~\ref*{sec:law}, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+$\gamma$ & Exponent in the first open problem & \mbox{\cref{sec:open}} & Sec.~\ref*{sec:open}, \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}} \\
+\end{longtable}
+\end{document}
